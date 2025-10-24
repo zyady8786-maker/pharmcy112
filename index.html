@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>💊 صيدلية — نسخة قابلة للنشر</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f2f2f5;--card:#fff;--text:#222;--muted:#555;--accent:#7a5fff;--glass:rgba(255,255,255,0.6);
+}
+[data-theme='dark']{
+  --bg:#0f1720;--card:#0b1220;--text:#e6eef8;--muted:#a8b3c5;--accent:#a78bff;--glass:rgba(255,255,255,0.03);
+}
+*{box-sizing:border-box}
+body{margin:0;padding:0;direction:rtl;font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);}
+header{background:var(--card);color:var(--text);padding:12px 18px;position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 6px 22px rgba(0,0,0,0.06)}
+.header-left{display:flex;gap:12px;align-items:center}
+.brand{display:flex;flex-direction:column}
+.brand h1{margin:0;font-size:20px}
+.brand p{margin:0;font-size:12px;color:var(--muted)}
+.theme-toggle{background:transparent;border:1px solid rgba(0,0,0,0.06);padding:8px 12px;border-radius:999px;cursor:pointer;font-weight:700}
+.order-summary {margin:12px auto;display:flex;align-items:center;justify-content:center;z-index:110}
+.order-box{background:var(--card);border-radius:12px;padding:10px 16px;box-shadow:0 10px 30px rgba(0,0,0,0.05);display:flex;gap:16px;align-items:center;min-width:360px;justify-content:space-between}
+.order-box .label{font-weight:800;color:var(--text)}
+.order-box .mini{font-size:13px;color:var(--muted)}
+.order-box button{background:var(--accent);border:none;color:#fff;padding:8px 14px;border-radius:18px;cursor:pointer;font-weight:800}
+
+.search-wrap{max-width:1100px;margin:18px auto;padding:0 12px;text-align:center;display:flex;justify-content:center;gap:8px;align-items:center}
+#searchInput{width:100%;max-width:760px;padding:14px 16px;border:1px solid rgba(0,0,0,0.08);border-radius:30px;font-size:16px;box-shadow:0 6px 18px rgba(0,0,0,0.04);background:var(--card);color:var(--text)}
+#uploadPrescriptionBtn{background:var(--accent);color:#fff;border:none;padding:10px 16px;border-radius:26px;cursor:pointer;font-weight:800;transition:0.3s}
+#uploadPrescriptionBtn:hover{opacity:0.9}
+
+#sectionNav{max-width:1100px;margin:8px auto 18px;padding:0 12px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#sectionNav button{background:transparent;border:2px solid rgba(122,95,255,0.18);color:var(--text);padding:8px 14px;border-radius:999px;cursor:pointer;font-weight:800;transition:0.3s}
+#sectionNav button.active, #sectionNav button:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+#products{max-width:1200px;margin:6px auto;padding:6px}
+.category{margin-bottom:34px}
+.category h2{margin:6px 0 12px;padding-right:10px;border-right:6px solid var(--accent);display:inline-block;color:var(--text)}
+.slider-wrap{position:relative}
+.product-slider{display:flex;gap:18px;overflow-x:auto;padding:12px;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;align-items:center;scrollbar-width:none;-ms-overflow-style:none}
+.product-slider::-webkit-scrollbar{display:none}
+
+.product{flex:0 0 320px;background:var(--card);border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,0.05);overflow:hidden;text-align:center;padding-bottom:14px;scroll-snap-align:start;transition:transform 0.25s}
+.product:hover{transform:translateY(-6px)}
+.product img{width:100%;height:200px;object-fit:cover;display:block}
+.product h3{margin:12px 8px 6px;font-size:18px;color:var(--text)}
+.product p{margin:0 0 8px;color:var(--accent);font-weight:800}
+
+.controls-row{display:flex;gap:10px;align-items:center;justify-content:center;margin-bottom:8px}
+.qty-btn{background:transparent;border:1px solid rgba(0,0,0,0.06);border-radius:6px;padding:8px 12px;cursor:pointer;font-weight:800;color:var(--accent)}
+.qty-display{min-width:40px;text-align:center;font-weight:800;color:var(--text)}
+.order-btn{background:var(--accent);color:#fff;border:none;border-radius:26px;padding:10px 18px;cursor:pointer;font-weight:900;transition:0.3s}
+.order-btn:hover{opacity:0.95}
+
+.cart-section{max-width:1100px;margin:12px auto;padding:12px;background:var(--card);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.03)}
+.cart-item{display:flex;align-items:center;justify-content:space-between;padding:10px 6px;border-bottom:1px solid rgba(0,0,0,0.04)}
+.cart-item .left{display:flex;gap:12px;align-items:center}
+.cart-item img{width:84px;height:64px;object-fit:cover;border-radius:8px}
+.cart-item .name{font-weight:800;color:var(--text)}
+.cart-controls{display:flex;gap:8px;align-items:center}
+.cart-total{font-weight:900;text-align:center;margin-top:12px;color:var(--text)}
+.checkout-btn{background:var(--accent);color:#fff;border:none;padding:12px 20px;border-radius:26px;cursor:pointer;display:block;margin:14px auto;font-weight:900}
+
+.info-modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.45);display:flex;align-items:center;justify-content:center;z-index:400;display:none}
+.info-box{background:var(--card);width:92%;max-width:520px;border-radius:12px;padding:18px}
+.info-box h3{margin-top:0;color:var(--text)}
+.info-box input, .info-box textarea{width:100%;padding:10px;border:1px solid rgba(0,0,0,0.06);border-radius:8px;margin:8px 0;background:transparent;color:var(--text)}
+.confirm-btn{background:var(--accent);color:#fff;border:none;padding:12px 16px;border-radius:26px;cursor:pointer;width:100%;font-weight:800}
+
+footer{background:transparent;color:var(--muted);text-align:center;padding:18px;margin-top:20px}
+@media (max-width:900px){.product{flex:0 0 260px}.product img{height:180px}.order-box{min-width:300px}#searchInput{max-width:520px}}
+@media (max-width:520px){.product{flex:0 0 220px}.product img{height:150px}#sectionNav{display:flex;flex-wrap:wrap;gap:8px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <div class="brand">
+      <h1>💊 صيدلية</h1>
+      <p>خبيرتك الصحية أونلاين لكل احتياجاتك</p>
+    </div>
+  </div>
+  <div style="display:flex;gap:10px;align-items:center">
+    <button id="themeToggle" class="theme-toggle" onclick="toggleTheme()">وضع داكن</button>
+  </div>
+</header>
+
+<div class="order-summary">
+  <div class="order-box" id="orderBox">
+    <div>
+      <div class="label">📋 قائمة الطلبات</div>
+      <div class="mini" id="orderCount">عدد المنتجات: 0</div>
+    </div>
+    <div style="min-width:18px"></div>
+    <div>
+      <div class="mini">💰 الإجمالي</div>
+      <div class="label" id="orderTotal">0 جنيه</div>
+    </div>
+    <div style="min-width:10px"></div>
+    <button onclick="toggleCartView()">عرض القائمة</button>
+  </div>
+</div>
+
+<div class="search-wrap">
+  <input id="searchInput" type="text" placeholder="ابحث عن منتج..." oninput="searchProducts()" />
+  <button id="uploadPrescriptionBtn" class="order-btn">📷 رفع روشتة</button>
+  <input type="file" id="prescriptionFile" accept="image/*" style="display:none">
+</div>
+
+<div id="sectionNav">
+  <button class="active" onclick="scrollToSection('medicines', this)">الأدوية</button>
+  <button onclick="scrollToSection('skincare', this)">العناية بالبشرة</button>
+  <button onclick="scrollToSection('hair', this)">العناية بالشعر</button>
+  <button onclick="scrollToSection('vitamins', this)">الفيتامينات</button>
+</div>
+
+<section id="products"></section>
+
+<div id="cartView" class="cart-section" style="display:none">
+  <h3 style="margin-top:0">📋 قائمة الطلبات</h3>
+  <div id="cartList"></div>
+  <div id="cartSummary" class="cart-total">إجمالي: 0 جنيه</div>
+  <button class="checkout-btn" onclick="startCheckout()">إتمام الطلب</button>
+</div>
+
+<footer>
+  <p>© 2025 صيدلية - جميع الحقوق محفوظة</p>
+</footer>
+
+<div id="infoModal" class="info-modal">
+  <div class="info-box">
+    <h3>أدخل بياناتك لإتمام الطلب</h3>
+    <input id="custName" type="text" placeholder="الاسم الكامل" />
+    <input id="custPhone" type="tel" placeholder="رقم الهاتف" />
+    <textarea id="custAddress" rows="3" placeholder="العنوان"></textarea>
+    <button class="confirm-btn" onclick="confirmOrder()">تأكيد الطلب</button>
+  </div>
+</div>
+
+<script>
+// إعداد المنتجات (نماذج واقعية)
+const productsData = [
+  {section:'الأدوية',name:'باراسيتامول 500 مجم - 20 قرص',price:45,image:'https://images.unsplash.com/photo-1580281657521-3c61f61fa2f9?auto=format&fit=crop&w=800&q=60'},
+  {section:'الأدوية',name:'أموكسيسيلين 500 مجم - 14 كبسولة',price:120,image:'https://images.unsplash.com/photo-1580281657523-2b4f9d7b3e4a?auto=format&fit=crop&w=800&q=60'},
+  {section:'العناية بالبشرة',name:'مرطب يومي 50مل',price:220,image:'https://images.unsplash.com/photo-1514996937319-344454492b37?auto=format&fit=crop&w=800&q=60'},
+  {section:'العناية بالشعر',name:'شامبو ضد القشرة 400مل',price:150,image:'https://images.unsplash.com/photo-1519741491517-0d5f7b1e0f4c?auto=format&fit=crop&w=800&q=60'},
+  {section:'الفيتامينات',name:'أوميغا 3 1000 مجم - 30 كبسولة',price:260,image:'https://images.unsplash.com/photo-1582719478184-0b9b7d6e0c6d?auto=format&fit=crop&w=800&q=60'},
+];
+
+const CART_KEY='cart_pharmacy_final';let cart=JSON.parse(localStorage.getItem(CART_KEY))||[];const WP_NUMBER='201069427555';
+
+// Theme
+function applyTheme(theme){document.documentElement.setAttribute('data-theme',theme);localStorage.setItem('ph_theme',theme);document.getElementById('themeToggle').innerText = theme==='dark' ? 'وضع فاتح' : 'وضع داكن'}
+function toggleTheme(){const cur=document.documentElement.getAttribute('data-theme')||'light';applyTheme(cur==='dark'?'light':'dark')}
+(function(){const saved=localStorage.getItem('ph_theme')||(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');applyTheme(saved)})();
+
+// Cart
+function saveCart(){localStorage.setItem(CART_KEY,JSON.stringify(cart))}
+function changeLocalQty(btn,delta){const card=btn.closest('.product');const display=card.querySelector('.qty-display');let q=parseInt(display.innerText||'1');q=Math.max(1,q+delta);display.innerText=q}
+function addToCartFromCard(btn){const card=btn.closest('.product');const name=card.getAttribute('data-name');const price=Number(card.getAttribute('data-price'));const qty=Number(card.querySelector('.qty-display').innerText||1);addToCart(name,price,qty)}
+function addToCart(name,price,qty=1){const found=cart.find(i=>i.name===name);if(found){found.qty+=qty}else{cart.push({name,price,qty})}saveCart();updateOrderBox();updateCartView();animateAdded(name)}
+function animateAdded(name){const box=document.getElementById('orderBox');box.style.transform='scale(1.02)';setTimeout(()=>{box.style.transform='';},120)}
+function updateOrderBox(){const count=cart.reduce((s,i)=>s+i.qty,0);const total=cart.reduce((s,i)=>s+i.price*i.qty,0);document.getElementById('orderCount').innerText='عدد المنتجات: '+count;document.getElementById('orderTotal').innerText=total+' جنيه'}
+function toggleCartView(){const view=document.getElementById('cartView');view.style.display=view.style.display==='none'?'block':'none';updateCartView();if(view.style.display==='block')view.scrollIntoView({behavior:'smooth',block:'start'})}
+function updateCartView(){const list=document.getElementById('cartList');list.innerHTML='';cart.forEach((item,idx)=>{const div=document.createElement('div');div.className='cart-item';const left=document.createElement('div');left.className='left';const img=document.createElement('img');const prodCard=Array.from(document.querySelectorAll('.product')).find(p=>p.getAttribute('data-name')===item.name);img.src=prodCard?prodCard.querySelector('img').src:'https://picsum.photos/400/300';left.appendChild(img);const info=document.createElement('div');info.innerHTML=`<div class="name">${item.name}</div><div class="mini">${item.price} جنيه</div>`;left.appendChild(info);const controls=document.createElement('div');controls.className='cart-controls';const minus=document.createElement('button');minus.className='qty-btn';minus.innerText='-';minus.onclick=()=>{changeCartQty(idx,-1)};const qty=document.createElement('div');qty.className='qty-display';qty.innerText=item.qty;const plus=document.createElement('button');plus.className='qty-btn';plus.innerText='+';plus.onclick=()=>{changeCartQty(idx,1)};const remove=document.createElement('button');remove.className='qty-btn';remove.innerText='حذف';remove.onclick=()=>{removeCartItem(idx)};controls.appendChild(minus);controls.appendChild(qty);controls.appendChild(plus);controls.appendChild(remove);div.appendChild(left);div.appendChild(controls);list.appendChild(div)});const summary=document.getElementById('cartSummary');const total=cart.reduce((s,i)=>s+i.price*i.qty,0);summary.innerText='إجمالي: '+total+' جنيه'}
+function changeCartQty(idx,delta){cart[idx].qty=Math.max(1,cart[idx].qty+delta);saveCart();updateCartView();updateOrderBox()}
+function removeCartItem(idx){cart.splice(idx,1);saveCart();updateCartView();updateOrderBox()}
+function startCheckout(){if(cart.length===0){alert('السلة فارغة');return}document.getElementById('infoModal').style.display='flex'}
+function confirmOrder(){const name=document.getElementById('custName').value.trim();const phone=document.getElementById('custPhone').value.trim();const address=document.getElementById('custAddress').value.trim();if(!name||!phone||!address){alert('الرجاء إدخال جميع البيانات');return}let msg='طلب صيدلية من '+name+'\nالهاتف: '+phone+'\nالعنوان: '+address+'\n\n';cart.forEach(i=>{msg+=i.name+' x'+i.qty+' = '+i.price*i.qty+' جنيه\n'});const total=cart.reduce((s,i)=>s+i.price*i.qty,0);msg+='\nالإجمالي: '+total+' جنيه';window.open('https://wa.me/'+WP_NUMBER+'?text='+encodeURIComponent(msg),'_blank');cart=[];saveCart();updateOrderBox();updateCartView();document.getElementById('infoModal').style.display='none'}
+function scrollToSection(id,btn){document.querySelectorAll('#sectionNav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'})}
+function searchProducts(){const val=document.getElementById('searchInput').value.toLowerCase();document.querySelectorAll('.product').forEach(p=>{p.style.display=p.getAttribute('data-name').toLowerCase().includes(val)?'block':'none'})}
+
+// توليد المنتجات
+const sections = [
+  {id:'medicines',title:'الأدوية'},
+  {id:'skincare',title:'العناية بالبشرة'},
+  {id:'hair',title:'العناية بالشعر'},
+  {id:'vitamins',title:'الفيتامينات'}
+];
+const productsContainer=document.getElementById('products');
+sections.forEach(section=>{
+  const sec=document.createElement('div');sec.className='category';sec.id=section.id;
+  const h2=document.createElement('h2');h2.innerText=section.title;sec.appendChild(h2);
+  const sliderWrap=document.createElement('div');sliderWrap.className='slider-wrap';
+  const slider=document.createElement('div');slider.className='product-slider';
+  const list = productsData.filter(p=>p.section===section.title);
+  if(list.length===0){const empty=document.createElement('div');empty.style.padding='12px';empty.innerText='لا توجد منتجات حالياً';slider.appendChild(empty)}
+  list.forEach((prod,i)=>{
+    const p=document.createElement('div');p.className='product';p.setAttribute('data-name',prod.name);p.setAttribute('data-price',prod.price);
+    p.innerHTML=`<img src="${prod.image}" alt="${prod.name}" loading="lazy" />
+      <h3>${prod.name}</h3>
+      <p>${prod.price} جنيه</p>
+      <div class="controls-row">
+        <button class="qty-btn" onclick="changeLocalQty(this,-1)">-</button>
+        <div class="qty-display">1</div>
+        <button class="qty-btn" onclick="changeLocalQty(this,1)">+</button>
+      </div>
+      <button class="order-btn" onclick="addToCartFromCard(this)">أضف للسلة</button>`;
+    slider.appendChild(p);
+  });
+  sliderWrap.appendChild(slider);
+  sec.appendChild(sliderWrap);
+  productsContainer.appendChild(sec);
+});
+
+// رفع الروشتة
+const uploadBtn = document.getElementById('uploadPrescriptionBtn');
+const fileInput = document.getElementById('prescriptionFile');
+
+uploadBtn.addEventListener('click', () => {
+  fileInput.click();
+});
+
+fileInput.addEventListener('change', () => {
+  const file = fileInput.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e){
+    const imgData = e.target.result;
+    const msg = `📷 روشتة جديدة من العميل\nرابط الصورة: ${imgData}`;
+    window.open(`https://wa.me/${WP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+    fileInput.value = '';
+  }
+  reader.readAsDataURL(file);
+});
+
+updateOrderBox();
+updateCartView();
+</script>
+
+</body>
+</html>
